@@ -40,6 +40,12 @@
 </div>
 
 <div class="card stat-card mb-4"><div class="card-body">
+  <h2 class="h5 mb-1">World map</h2>
+  <p class="text-muted small mb-2">{{ stats.countries_visited }} of {{ stats.countries_listed }} countries on the list</p>
+  {{ stats.countries_map_svg | safe }}
+</div></div>
+
+<div class="card stat-card mb-4"><div class="card-body">
   <h2 class="h5 mb-1">Places visited</h2>
   <p class="text-muted">
     {{ stats.countries_visited }} of {{ stats.countries_listed }} countries on the list

@@ -3,10 +3,17 @@ from collections import Counter
 
 from .countries import CONTINENT_NAMES, COUNTRIES, continent_of, flag_url
 from .utils import fold
+from .worldmap import map_id, render_map
+
 
 
 def is_country(code):
     return re.fullmatch(r'[a-z]{2}', code) is not None and code != 'cq'
+
+
+def map_code(code):
+    """The map shape a visited code lights up, or None if it has none."""
+    return map_id(code)
 
 
 def percent(part, whole):
@@ -57,6 +64,9 @@ def build_stats(items, categories):
     places = [{'code': code, 'name': COUNTRIES[code], 'flag': flag_url(code)}
               for code in sorted(visited, key=lambda code: fold(COUNTRIES[code]))]
 
+    visited_continents = {continent_of(code) for code in visited} - {None}
+    visited_map_ids = {map_code(code) for code in visited} - {None}
+
     return {
         **summarize(items),
         'per_year': per_year,
@@ -65,6 +75,7 @@ def build_stats(items, categories):
         'countries_visited': sum(1 for code in visited if is_country(code)),
         'countries_listed': sum(1 for code in listed if is_country(code)),
         'other_visited': sum(1 for code in visited if not is_country(code)),
-        'continents_visited': len({continent_of(code) for code in visited}),
+        'continents_visited': len(visited_continents),
         'continents_total': len(CONTINENT_NAMES),
+        'countries_map_svg': render_map(visited_map_ids, label='World map of visited countries'),
     }
